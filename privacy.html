@@ -13,16 +13,43 @@
 </head>
 <body>
 <div class="sample">Draft only: have this checked against UK GDPR, EU GDPR, Australian and UAE law before publishing.</div>
-<header><div class="wrap"><a class="logo" href="index.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a00'/%3E%3Cpath d='M10 7v18M22 7l-11 10M15 14l8 11' stroke='%231c140d' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="30" height="30"><b>Katalysts <span>AI</span></b></a><a href="index.html">Back to home</a></div></header>
-<main class="wrap legal">
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar" aria-hidden="true"></div>
+<div class="sample">Draft preview: all names, numbers, prices, terms and quotes are sample content.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a00'/%3E%3Cpath d='M10 7v18M22 7l-11 10M15 14l8 11' stroke='%231c140d' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="30" height="30"><b>Katalysts <span>AI</span></b></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="services.html#process">Process</a>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn small book" href="contact.html">Start your project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap legal">
   <h1>Privacy and cookies</h1>
   <h2>Who we are</h2><p>[Registered company name, address and contact email]</p>
   <h2>What we collect</h2><p>The name, email address and message you send through our enquiry form.</p>
   <h2>Why</h2><p>To reply to your enquiry. [Lawful basis]</p>
   <h2>Who processes it</h2><p>[Form, email, hosting and AI providers, and the countries they use]</p>
   <h2>How long we keep it</h2><p>[Retention period]</p>
-  <h2>Your rights</h2><p>You can ask to see, correct or delete your details by emailing us. You can also complain to your data protection authority.</p>
+  <h2>Your rights</h2><p>You can ask to see, correct or delete your details by emailing hello@example.com. You can also complain to your data protection authority.</p>
   <h2>Cookies</h2><p>This draft site sets no cookies. Update this section before adding analytics or ad tracking.</p>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> Katalysts AI · Registered company name, number and address go here</p>
+    <p><a href="privacy.html">Privacy and cookies</a> <button id="motion" type="button" aria-pressed="false">Pause animation</button></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

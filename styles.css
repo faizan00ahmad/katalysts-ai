@@ -100,3 +100,15 @@ footer a,#motion{display:inline-flex;align-items:center;min-height:44px;margin-r
 html:not(.js) #menu,html:not(.js) #motion{display:none}
 html:not(.js) nav{display:flex;flex-wrap:wrap;width:auto;flex-direction:row}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Inner pages */
+.intro{padding:64px 0 16px}
+.intro h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:16px}
+h1.sub{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
+nav a[aria-current]{color:var(--deep);font-weight:700}
+.link{display:block;text-decoration:none}
+.link:hover{border-color:var(--deep)}
+.link h2{font-size:1.5rem}
+.card h3 a{display:inline-block;min-height:44px}
+.gap{margin-top:24px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
