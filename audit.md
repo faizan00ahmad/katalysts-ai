@@ -2,6 +2,14 @@
 
 A review of the page's code plus measurements at phone, tablet and desktop widths. It is not user testing. **[Fix first]** marks the items most likely to cost you enquiries.
 
+## Status after the fix pass
+
+The numbers below refer to the list, which describes the earlier version of the page.
+
+- **Fixed:** 1–3, 5, 7, 10–13, 15, 16, 18, 20, 24, 25, 28–33, 35–39, 41–43, 45, 49–51, 55, 57, 61, 62, 66, 74, 91–93
+- **Partly fixed:** 4, 19, 26, 40 (draft privacy page), 44 (ready, untested with a real service), 47, 48, 56, 75 (no share image yet)
+- **Open:** everything else. Most need real content, accounts, a domain or a business decision; 6, 14, 17 and 27 are design work still to do.
+
 ## UI
 
 1. **[Fix first]** Too many effects compete: aurora, globe, shimmer, marquee, tilt, spotlight, button sweep and progress bar.
