@@ -40,50 +40,50 @@ const bar = document.getElementById('bar');
 const progress = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
 addEventListener('scroll', progress, { passive: true }); progress();
 
-const motion = document.getElementById('motion');
-if (!document.getElementById('globe')) motion.remove();
+// Workflow diagram: highlights one step at a time while visible and not paused
+const motion = document.getElementById('motion'), flow = document.getElementById('flow');
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches, step = 0;
+if (!flow) motion.remove();
 else {
-  // Globe: home page only; runs while visible and not paused
-  const canvas = document.getElementById('globe'), g = canvas.getContext('2d');
-  canvas.width = canvas.height = 880;
-  const N = 220, pts = [...Array(N)].map((_, i) => {
-    const y = 1 - 2 * (i + .5) / N, q = Math.sqrt(1 - y * y), a = i * 2.39996;
-    return [Math.cos(a) * q, y, Math.sin(a) * q];
-  });
-  const links = [];
-  pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]) < .34) links.push([i, j]); }));
-
-  let angle = 0, last = 0, frameId = 0, visible = true;
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function draw() {
-    g.clearRect(0, 0, 880, 880);
-    const p = pts.map(([x, y, z]) => {
-      const X = x * Math.cos(angle) - z * Math.sin(angle), Z = x * Math.sin(angle) + z * Math.cos(angle);
-      const Y = y * .94 - Z * .34, D = y * .34 + Z * .94, k = 3 / (3 - D);
-      return [440 + X * 280 * k, 440 + Y * 280 * k, (D + 1) / 2];
-    });
-    for (const [i, j] of links) {
-      g.strokeStyle = `rgba(200,85,0,${.05 + p[i][2] * .35})`;
-      g.beginPath(); g.moveTo(p[i][0], p[i][1]); g.lineTo(p[j][0], p[j][1]); g.stroke();
-    }
-    for (const [x, y, d] of p) {
-      g.fillStyle = `rgba(225,95,0,${.15 + d * .85})`;
-      g.beginPath(); g.arc(x, y, 1.5 + d * 3, 0, 7); g.fill();
-    }
-  }
-  function frame(now) {
-    angle += Math.min(now - (last || now), 50) * .00012; last = now; draw();
-    frameId = requestAnimationFrame(frame);
-  }
-  function run() {
-    cancelAnimationFrame(frameId); last = 0;
-    if (!paused && visible && canvas.offsetParent) frameId = requestAnimationFrame(frame);
-  }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
-  addEventListener('resize', run);
-
-  const showMotion = () => { motion.textContent = paused ? 'Play animation' : 'Pause animation'; motion.setAttribute('aria-pressed', paused); };
-  motion.addEventListener('click', () => { paused = !paused; showMotion(); run(); });
-  showMotion(); draw(); run();
+  const show = () => { motion.textContent = paused ? 'Play animation' : 'Pause animation'; motion.setAttribute('aria-pressed', paused); };
+  motion.addEventListener('click', () => { paused = !paused; show(); });
+  const light = () => [...flow.children].forEach((li, i) => li.classList.toggle('on', i === step));
+  setInterval(() => {
+    const r = flow.getBoundingClientRect();
+    if (!paused && r.height && r.bottom > 0 && r.top < innerHeight) { step = (step + 1) % flow.children.length; light(); }
+  }, 1600);
+  show(); light();
 }
+
+// Project filter
+document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-filter]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('.cases article').forEach(a => { a.hidden = b.dataset.filter !== 'All' && a.dataset.kind !== b.dataset.filter; });
+}));
+
+// Scripted chat demo
+const log = document.getElementById('log');
+document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => {
+  for (const [cls, text] of [['me', b.dataset.ask], ['bot', b.dataset.answer]]) {
+    const p = document.createElement('p'); p.className = cls; p.textContent = text; log.append(p);
+  }
+  while (log.children.length > 7) log.children[1].remove();
+}));
+
+// Estimate
+const estimate = document.getElementById('estimate');
+estimate?.addEventListener('change', () => {
+  const kind = estimate.elements.kind, total = kind.value * estimate.elements.size.value;
+  document.getElementById('total').textContent = 'From £' + total.toLocaleString('en-GB') + (kind.value === '500' ? ' a month' : '');
+});
+
+document.getElementById('print')?.addEventListener('click', () => print());
+
+// Phone button: appears after the first screen, hidden near the form
+const dock = document.querySelector('.dock');
+const docked = () => {
+  const f = document.getElementById('form');
+  const r = f?.getBoundingClientRect();
+  dock.classList.toggle('show', scrollY > innerHeight * .7 && !(r && r.height && r.top < innerHeight && r.bottom > 0));
+};
+addEventListener('scroll', docked, { passive: true }); docked();

@@ -9,6 +9,12 @@
 <meta property="og:title" content="Our work | Katalysts AI">
 <meta property="og:description" content="Sample case studies: the problem, what was built and what changed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a00'/%3E%3Cpath d='M10 7v18M22 7l-11 10M15 14l8 11' stroke='%231c140d' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://example.com/work.html">
+<meta property="og:url" content="https://example.com/work.html">
+<meta property="og:image" content="https://example.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf7ec">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -38,32 +44,36 @@
 <section id="work">
   <div class="wrap">
     <h2 class="hidden">Case studies</h2>
-    <div class="grid g3">
-      <article class="card">
-        <div class="shot">Project screenshot</div>
+    <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Automate" aria-pressed="false">Automate</button><button type="button" data-filter="Build" aria-pressed="false">Build</button><button type="button" data-filter="Grow" aria-pressed="false">Grow</button></div>
+    <div class="grid g3 cases">
+      <article class="card" data-kind="Automate">
+        <div class="shot"><svg viewBox="0 0 320 200" role="img" aria-label="Illustration for an automation project"><path d="M40 100h60m40 0h60m40 0h40"/><circle cx="120" cy="100" r="20"/><circle cx="220" cy="100" r="20"/><circle cx="300" cy="100" r="20"/></svg></div>
         <span class="tag">Automate</span>
         <h3>Sample dental clinic · Ireland</h3>
         <dl>
+          <dt>Our part</dt><dd>Planning, build and launch</dd>
           <dt>Problem</dt><dd>Staff spent hours answering booking calls</dd>
           <dt>Built</dt><dd>A booking chatbot linked to the clinic calendar</dd>
           <dt>Result</dt><dd>25 hours a week saved</dd>
         </dl>
       </article>
-      <article class="card">
-        <div class="shot">Project screenshot</div>
+      <article class="card" data-kind="Build">
+        <div class="shot"><svg viewBox="0 0 320 200" role="img" aria-label="Illustration for a build project"><rect x="60" y="35" width="200" height="130" rx="10"/><path d="M60 65h200M85 95h90M85 118h60"/><rect x="215" y="80" width="70" height="105" rx="10"/></svg></div>
         <span class="tag">Build</span>
         <h3>Sample retailer · UAE</h3>
         <dl>
+          <dt>Our part</dt><dd>Planning, build and launch</dd>
           <dt>Problem</dt><dd>A slow website that lost mobile shoppers</dd>
           <dt>Built</dt><dd>A new online shop and mobile app</dd>
           <dt>Result</dt><dd>Pages load 3 times faster</dd>
         </dl>
       </article>
-      <article class="card">
-        <div class="shot">Project screenshot</div>
+      <article class="card" data-kind="Grow">
+        <div class="shot"><svg viewBox="0 0 320 200" role="img" aria-label="Illustration for a grow project"><path d="M50 160h220M60 140l55-35 45 18 90-75M225 48h25v25"/></svg></div>
         <span class="tag">Grow</span>
         <h3>Sample estate agency · UK</h3>
         <dl>
+          <dt>Our part</dt><dd>Planning, build and launch</dd>
           <dt>Problem</dt><dd>Too few seller enquiries</dd>
           <dt>Built</dt><dd>Google ads, Meta ads and new landing pages</dd>
           <dt>Result</dt><dd>60% more leads in 3 months</dd>
@@ -73,6 +83,8 @@
   </div>
 </section>
 
+<section><div class="wrap"><h2>A sample of what you get</h2><p class="lead">Before any work starts you receive a written proposal like this.</p><div class="card doc"><h3>Proposal: booking automation (sample)</h3><ul><li>Problem: missed booking calls</li><li>Scope: chatbot, calendar link, staff handover</li><li>Not included: phone system changes</li><li>Price: £1,200 fixed</li><li>Timeline: 3 weeks</li><li>Measure: hours saved each week</li></ul></div></div></section>
+
 <section class="band"><div class="wrap"><h2>Have a similar problem?</h2><p class="lead">Tell us the problem and we will suggest a first step.</p><p class="actions gap"><a class="btn book" href="contact.html">Start your project</a></p></div></section>
 
 </main>
@@ -80,10 +92,11 @@
 <footer>
   <div class="wrap">
     <p>© <span id="year"></span> Katalysts AI · Registered company name, number and address go here</p>
-    <p><a href="privacy.html">Privacy and cookies</a> <button id="motion" type="button" aria-pressed="false">Pause animation</button></p>
+    <p><a href="guide.html">Guide</a> <a href="checklist.html">Checklist</a> <a href="data-policy.html">Data and AI</a> <a href="privacy.html">Privacy and cookies</a> <button id="motion" type="button" aria-pressed="false">Pause animation</button></p>
   </div>
 </footer>
 
+<a class="btn book dock" href="contact.html">Start your project</a>
 <script src="script.js"></script>
 </body>
 </html>
