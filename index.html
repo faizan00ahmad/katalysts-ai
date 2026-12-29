@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalysts AI | Build, automate and grow with AI</title>
+<meta name="description" content="Katalysts AI builds websites, apps and AI agents, automates workflows and runs marketing for businesses in the UK, Ireland, Australia and the UAE.">
+<style>
+  :root{
+    --ink:#12201c; --muted:#56655f; --paper:#f6f5f0; --card:#fff; --line:#dddbd1;
+    --accent:#0b6b50; --accent-dark:#08503c; --lime:#d4f26a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+  h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:15ch}
+  h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:12px}
+  h3{font-size:1.25rem;margin-bottom:8px}
+  .lead{color:var(--muted);max-width:60ch}
+  .sample{background:#fff1b8;color:#5c4700;text-align:center;font-size:.85rem;font-weight:600;padding:8px 16px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(246,245,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .logo{font-weight:800;font-size:1.2rem;text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav{display:flex;gap:28px}
+  nav a{text-decoration:none;font-size:.95rem}
+  nav a:hover{text-decoration:underline}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 24px;font:600 1rem/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.small{padding:9px 18px;font-size:.9rem}
+  .btn.ghost{color:var(--ink);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  :focus-visible{outline:3px solid #e8890c;outline-offset:2px}
+
+  .hero{padding:96px 0 56px}
+  .hero p{font-size:1.2rem;margin:24px 0 32px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:56px}
+  .stat{background:var(--card);padding:24px}
+  .stat b{display:block;font-size:2.4rem;line-height:1.1;color:var(--accent)}
+
+  .grid{display:grid;gap:20px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .shot{aspect-ratio:16/10;border-radius:10px;background:repeating-linear-gradient(45deg,#eceae2,#eceae2 10px,#e4e2d9 10px,#e4e2d9 20px);display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+  dl{margin-top:8px;font-size:.95rem}
+  dt{font-weight:700;margin-top:10px}
+  dd{color:var(--muted)}
+
+  .dark{background:var(--ink);color:#fff}
+  .dark .lead,.dark p,.dark li{color:#c3cfca}
+  .dark{color:var(--ink)}
+  .dark .lead,.dark p,.dark li{color:var(--muted)}
+  .dark h3{color:var(--lime)}
+  .dark .card{background:#1b2d27;border-color:#2e443c}
+  .dark h3{color:var(--lime)}
+  ul{list-style:none;margin-top:14px}
+  li{padding:6px 0;border-top:1px solid #2e443c;font-size:.95rem}
+  ol{list-style:none;counter-reset:s}
+  ol li{counter-increment:s;border:1px solid var(--line);color:var(--ink);padding:24px;background:var(--card);border-radius:16px;font-size:1rem}
+  ol li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);font-weight:800;margin-bottom:14px}
+  .avatar{width:72px;height:72px;border-radius:50%;background:#e4e2d9;margin-bottom:14px}
+
+  details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin-top:8px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  label{display:block;font-weight:600;font-size:.95rem;margin-bottom:16px}
+  input,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #bdbab0;border-radius:8px;font:inherit}
+  #status{margin-top:12px;font-weight:600}
+  footer{border-top:1px solid var(--line);padding:32px 0;font-size:.9rem;color:var(--muted)}
+
+  @media (max-width:900px){
+    nav{display:none}
+    .g3,.g4,.contact,.stats{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .hero{padding:56px 0 40px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* Hyper theme */
+  :root{--ink:#1c140d;--muted:#66594d;--paper:#fbf7ec;--card:rgba(255,253,247,.82);--line:rgba(214,100,0,.24);
+    --accent:#ff7a00;--accent-dark:#ff9326;--cyan:#a84600;--lime:#b34a00}
+  body{overflow-x:hidden}
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  header{background:rgba(251,247,236,.85)}
+  .logo span,.tag{color:var(--cyan)}
+  .hero{min-height:calc(100vh - 104px);position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  #globe{position:absolute;right:-60px;top:20px;width:620px;height:620px;max-width:100%;pointer-events:none}
+  h1{font-size:clamp(2.7rem,7vw,5.6rem);max-width:12ch}
+  h1,h2{background:linear-gradient(100deg,#1c140d 20%,#b34a00,#e86a00,#b34a00,#8a3300,#1c140d 85%);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite alternate}
+  @keyframes shine{to{background-position:100% 0}}
+  .btn{color:#0b0604;background:linear-gradient(100deg,#ff9d00,#ff6a00);box-shadow:0 0 28px rgba(255,122,0,.55);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 46px rgba(255,122,0,.85)}
+  .btn.ghost{color:var(--ink);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px var(--cyan)}
+  .btn.ghost:hover{background:rgba(255,122,0,.18)}
+  .stats{background:var(--line);box-shadow:0 0 60px rgba(255,122,0,.22)}
+  .stat{background:rgba(255,253,247,.9)}
+  .stat b{color:var(--lime);text-shadow:0 0 24px rgba(255,122,0,.2)}
+  .card,ol li,form{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line)}
+  .card,ol li{transition:transform .15s ease-out,border-color .25s,box-shadow .25s}
+  .card:hover,ol li:hover{border-color:var(--cyan);box-shadow:0 14px 50px rgba(255,122,0,.25)}
+  .dark{background:rgba(255,122,0,.07)}
+  .dark{color:var(--ink)}
+  .dark .lead,.dark p,.dark li{color:var(--muted)}
+  .dark h3{color:var(--lime)}
+  .dark .card{background:var(--card);border-color:var(--line)}
+  .dark li{border-color:var(--line)}
+  .shot{background:radial-gradient(circle at 30% 30%,#ff7a00,transparent 60%),radial-gradient(circle at 75% 70%,#ffc46b,transparent 55%),#f3e6d0;color:#1c140d}
+  .avatar{background:conic-gradient(#ffc46b,#ff7a00,#b34a00,#ffc46b)}
+  ol li::before{color:#0b0604;background:#ffab40}
+  input,textarea{background:#fffdf7;color:var(--ink);border-color:var(--line)}
+  .js .reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .15s}
+  .js .reveal.in{opacity:1;translate:0 0}
+  @media (max-width:900px){#globe{right:-140px;width:440px;height:440px;opacity:.4}}
+  @media (prefers-reduced-motion:reduce){h1,h2{animation:none}.js .reveal{opacity:1;translate:none;transition:none}}
+
+  /* Motion layer */
+  #bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:20;background:linear-gradient(90deg,#ffb020,#ff6a00);transform-origin:0 50%;transform:scaleX(0)}
+  h1{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both,shine 9s linear 1.1s infinite alternate}
+  @keyframes rise{from{opacity:0;transform:translateY(48px);filter:blur(12px)}}
+  .marquee{padding:24px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .row{overflow:hidden;padding:9px 0}
+  .track{display:flex;width:max-content;animation:slide 45s linear infinite}
+  .row.back .track{animation-direction:reverse}
+  .row:hover .track{animation-play-state:paused}
+  .set{display:flex;gap:18px;padding-right:18px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .chip{width:270px;padding:22px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px rgba(214,100,0,.1);transition:transform .25s,background .25s}
+  .chip:hover{transform:translateY(-6px) scale(1.03);background:#ffab40}
+  .chip b{display:block;font-size:1.15rem}
+  .chip span{color:var(--muted);font-size:.92rem}
+  .chip:hover span{color:#1c140d}
+  #process ol{display:block;max-width:760px;margin-inline:auto}
+  #process ol li{position:sticky;top:calc(100px + var(--i)*22px);min-height:230px;margin-bottom:28px;padding:34px;background:#fffaf0;box-shadow:0 -10px 40px rgba(214,100,0,.14)}
+  #process ol li h3{font-size:1.7rem}
+  .card{position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),rgba(255,138,0,.2),transparent 70%)}
+  .card:hover::after{opacity:1}
+  .shot{transition:transform .5s}
+  .card:hover .shot{transform:scale(1.05)}
+  .btn{position:relative;overflow:hidden}
+  .btn:not(.ghost)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 3.5s ease-in-out infinite}
+  @keyframes sweep{55%,100%{left:130%}}
+  @media (prefers-reduced-motion:reduce){
+    h1,.track,.btn::after{animation:none!important}
+    .row{overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="sample">Draft preview: all names, numbers, prices, terms and quotes are sample content.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Katalysts<span> AI</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn small" href="#contact">Book a 20-min call</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>We build, automate and grow your business with AI.</h1>
+    <p class="lead">Websites, apps, AI agents and marketing for businesses in the UK, Ireland, Australia, the UAE and beyond.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Book a 20-min call</a>
+      <a class="btn ghost" href="#work">See our work</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>40</b>projects delivered</div>
+      <div class="stat"><b>25 hrs</b>saved per week for a sample clinic</div>
+      <div class="stat"><b>60%</b>more leads for a sample estate agency</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Our services">
+  <div class="row"><div class="track"><div class="set"><div class="chip"><b>AI agents</b><span>Handle routine tasks</span></div><div class="chip"><b>Chatbots</b><span>Answer customers day and night</span></div><div class="chip"><b>Workflow automation</b><span>Cut repeat work</span></div><div class="chip"><b>Websites</b><span>Fast and clear</span></div><div class="chip"><b>Web apps</b><span>Built around your process</span></div><div class="chip"><b>Mobile apps</b><span>For iOS and Android</span></div><div class="chip"><b>Custom software</b><span>Made to fit</span></div></div><div class="set" aria-hidden="true"><div class="chip"><b>AI agents</b><span>Handle routine tasks</span></div><div class="chip"><b>Chatbots</b><span>Answer customers day and night</span></div><div class="chip"><b>Workflow automation</b><span>Cut repeat work</span></div><div class="chip"><b>Websites</b><span>Fast and clear</span></div><div class="chip"><b>Web apps</b><span>Built around your process</span></div><div class="chip"><b>Mobile apps</b><span>For iOS and Android</span></div><div class="chip"><b>Custom software</b><span>Made to fit</span></div></div></div></div>
+  <div class="row back"><div class="track"><div class="set"><div class="chip"><b>SEO</b><span>Get found on Google</span></div><div class="chip"><b>Google ads</b><span>Reach active buyers</span></div><div class="chip"><b>Meta ads</b><span>Reach new audiences</span></div><div class="chip"><b>Digital marketing</b><span>One joined-up plan</span></div><div class="chip"><b>Graphic design</b><span>A consistent brand</span></div><div class="chip"><b>Virtual assistants</b><span>Help with daily admin</span></div><div class="chip"><b>Personal assistants</b><span>More time for you</span></div></div><div class="set" aria-hidden="true"><div class="chip"><b>SEO</b><span>Get found on Google</span></div><div class="chip"><b>Google ads</b><span>Reach active buyers</span></div><div class="chip"><b>Meta ads</b><span>Reach new audiences</span></div><div class="chip"><b>Digital marketing</b><span>One joined-up plan</span></div><div class="chip"><b>Graphic design</b><span>A consistent brand</span></div><div class="chip"><b>Virtual assistants</b><span>Help with daily admin</span></div><div class="chip"><b>Personal assistants</b><span>More time for you</span></div></div></div></div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">The problem, what we built and what changed.</p>
+    <div class="grid g3">
+      <article class="card">
+        <div class="shot">Project screenshot</div>
+        <span class="tag">Automate</span>
+        <h3>Sample dental clinic · Ireland</h3>
+        <dl>
+          <dt>Problem</dt><dd>Staff spent hours answering booking calls</dd>
+          <dt>Built</dt><dd>A booking chatbot linked to the clinic calendar</dd>
+          <dt>Result</dt><dd>25 hours a week saved</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="shot">Project screenshot</div>
+        <span class="tag">Build</span>
+        <h3>Sample retailer · UAE</h3>
+        <dl>
+          <dt>Problem</dt><dd>A slow website that lost mobile shoppers</dd>
+          <dt>Built</dt><dd>A new online shop and mobile app</dd>
+          <dt>Result</dt><dd>Pages load 3 times faster</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="shot">Project screenshot</div>
+        <span class="tag">Grow</span>
+        <h3>Sample estate agency · UK</h3>
+        <dl>
+          <dt>Problem</dt><dd>Too few seller enquiries</dd>
+          <dt>Built</dt><dd>Google ads, Meta ads and new landing pages</dd>
+          <dt>Result</dt><dd>60% more leads in 3 months</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="dark">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead">Start with one. Add the others when you need them.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Automate</h3><p>Less manual work.</p><ul><li>AI agents</li><li>Workflow automation</li><li>Chatbots</li></ul></div>
+      <div class="card"><h3>Build</h3><p>Products that work.</p><ul><li>Websites</li><li>Web apps</li><li>Mobile apps</li><li>Custom software</li></ul></div>
+      <div class="card"><h3>Grow</h3><p>More of the right leads.</p><ul><li>SEO</li><li>Meta ads</li><li>Google ads</li><li>Digital marketing</li><li>Graphic design</li></ul></div>
+      <div class="card"><h3>Support</h3><p>More time for you.</p><ul><li>Virtual assistants</li><li>Personal assistants</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">You know the scope and price before any work starts.</p>
+    <ol class="grid g4">
+      <li><h3>Call</h3>20 minutes on your problem. No obligation.</li>
+      <li><h3>Proposal</h3>Written scope, price and timeline.</li>
+      <li><h3>Build</h3>Regular updates, and you review as we go.</li>
+      <li><h3>Launch and support</h3>We hand over, train your team and stay available.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Who you'll work with</h2>
+    <p class="lead">Real people, with names and faces. Based in Sample City.</p>
+    <div class="grid g3">
+      <div class="card"><div class="avatar"></div><h3>Alex Sample</h3><p>Founder · 8 years building software</p></div>
+      <div class="card"><div class="avatar"></div><h3>Sam Example</h3><p>Marketing lead · SEO and paid ads</p></div>
+      <div class="card"><h3>What clients say</h3><p>“They replied fast and delivered what they promised.” Sample client, clinic manager</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions people ask</h2>
+    <details><summary>How much does a project cost?</summary><p>Websites from £900, automation from £1,200 and marketing from £500 a month.</p></details>
+    <details><summary>Who owns the code and designs?</summary><p>You own the code and designs once the final invoice is paid.</p></details>
+    <details><summary>How do you handle our data?</summary><p>We agree where data is stored and which AI providers process it before we start.</p></details>
+    <details><summary>How will we communicate across time zones?</summary><p>We set fixed overlap hours for your time zone and reply within 1 business day.</p></details>
+    <details><summary>What happens if something breaks after launch?</summary><p>We fix faults from our work free for 30 days after launch.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell us what's slowing you down</h2>
+      <p class="lead">We reply within 1 business day.</p>
+      <p style="margin-top:20px">Email: hello@example.com<br>WhatsApp: +00 000 000 000</p>
+    </div>
+    <form id="form">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <label>What do you need help with?<textarea name="problem" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Katalysts AI · Company details · Privacy policy · Cookie policy</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Preview only: connect a form service or backend before launch.
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('status').textContent = 'Preview only: this form is not connected yet, so nothing was sent.';
+  });
+
+  // Effects: aurora shader, rotating particle globe, card tilt, scroll reveal.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fx = document.getElementById('fx'), gl = fx.getContext('webgl');
+  let aurora = () => {};
+  if (gl) {
+    const prog = gl.createProgram();
+    for (const [type, src] of [
+      [gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],
+      [gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 r;uniform float t;
+        void main(){vec2 u=gl_FragCoord.xy/r;vec3 c=vec3(.984,.969,.925);
+        for(float i=0.;i<3.;i++){
+          float y=.25+i*.25+.12*sin(u.x*(3.+i)+t*.25+i*2.)+.06*sin(u.x*9.-t*.4+i);
+          float g=.018/(abs(u.y-y)+.06);
+          c=mix(c,i<1.?vec3(1.,.55,.1):i<2.?vec3(1.,.42,0.):vec3(1.,.72,.3),min(g*1.3,.6));}
+        gl_FragColor=vec4(c,1);}`]]) {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+    }
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const r = gl.getUniformLocation(prog, 'r'), tm = gl.getUniformLocation(prog, 't');
+    aurora = t => {
+      const w = innerWidth >> 1, h = innerHeight >> 1; // half resolution keeps it light
+      if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(r, w, h); gl.uniform1f(tm, t); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  const globe = document.getElementById('globe'), g = globe.getContext('2d');
+  globe.width = globe.height = 1240;
+  const N = 340, pts = [...Array(N)].map((_, i) => {
+    const y = 1 - 2 * (i + .5) / N, q = Math.sqrt(1 - y * y), a = i * 2.39996;
+    return [Math.cos(a) * q, y, Math.sin(a) * q];
+  });
+  const links = [];
+  pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]) < .27) links.push([i, j]); }));
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  function drawGlobe(t) {
+    g.clearRect(0, 0, 1240, 1240);
+    const a = t * .15 + mx, b = .35 + my * .6;
+    const p = pts.map(([x, y, z]) => {
+      const X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a);
+      const Y = y * Math.cos(b) - Z * Math.sin(b), D = y * Math.sin(b) + Z * Math.cos(b);
+      const k = 3 / (3 - D);
+      return [620 + X * 390 * k, 620 + Y * 390 * k, (D + 1) / 2];
+    });
+    for (const [i, j] of links) {
+      g.strokeStyle = `rgba(200,85,0,${.05 + p[i][2] * .4})`;
+      g.beginPath(); g.moveTo(p[i][0], p[i][1]); g.lineTo(p[j][0], p[j][1]); g.stroke();
+    }
+    for (const [x, y, d] of p) {
+      g.fillStyle = `rgba(225,95,0,${.15 + d * .85})`;
+      g.beginPath(); g.arc(x, y, 1.5 + d * 4, 0, 7); g.fill();
+    }
+  }
+  function frame(ms) { aurora(ms / 1000); if (scrollY < innerHeight * 1.5) drawGlobe(ms / 1000); if (!still) requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+
+  if (!still) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }));
+    document.querySelectorAll('.card, ol li, form').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    document.querySelectorAll('.card:not(form), ol li').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = el.getBoundingClientRect();
+        el.style.transform = `perspective(800px) rotateY(${((e.clientX - r.left) / r.width - .5) * 9}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 9}deg)`;
+      });
+      el.addEventListener('pointerleave', () => el.style.transform = '');
+    });
+  }
+
+  // Scroll progress, spotlight, counting numbers, magnetic buttons, globe parallax.
+  const bar = document.getElementById('bar');
+  const onScroll = () => {
+    bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+    if (!still) globe.style.translate = `0 ${scrollY * .25}px`;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.querySelectorAll('#process li').forEach((li, i) => li.style.setProperty('--i', i));
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px');
+  }));
+  if (!still) {
+    document.querySelectorAll('.stat b').forEach(el => {
+      const [, n, rest] = el.textContent.match(/^(\d+)(.*)$/);
+      const count = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        count.disconnect();
+        const start = performance.now();
+        (function step(now) {
+          const k = Math.max(0, Math.min(1, (now - start) / 1600));
+          el.textContent = Math.round(n * (1 - (1 - k) ** 3)) + rest;
+          if (k < 1) requestAnimationFrame(step);
+        })(start);
+      });
+      count.observe(el);
+    });
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(e.clientX - r.left - r.width / 2) * .2}px ${(e.clientY - r.top - r.height / 2) * .35}px`;
+      });
+      b.addEventListener('pointerleave', () => b.style.translate = '');
+    });
+  }
+</script>
+</body>
+</html>
